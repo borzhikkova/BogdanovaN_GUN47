@@ -1,0 +1,40 @@
+﻿namespace Classes;
+
+public class Unit
+{
+        private float health;
+        public string Name { get; }
+        public float Health => health;
+        public int Damage { get; }
+        public float Armor { get; }
+
+
+        public Unit() : this("Unknown Unit")
+        {
+        }
+
+        public Unit(string name)
+        {
+            Name = name;
+            Damage = 5;
+            health = 100f;
+            Armor = 0.6f;
+        }
+
+        public float GetRealHealth()
+        {
+            return health * (1f + Armor);
+        }
+
+        public bool SetDamage(float value)
+        {
+            health = health - value * Armor;
+            return health <= 0f;
+        }
+
+}
+    
+
+
+
+
